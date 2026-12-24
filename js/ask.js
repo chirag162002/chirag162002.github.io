@@ -5,7 +5,7 @@ const DOCS = [
   ['ERP modules', 'The ERP covers orders, CRM, HR, inventory, production, dispatch and reports, with a bill of materials calculator and a Kanban production board.', 'features manufacturing'],
   ['ERP access control', 'The ERP is secured with JWT authentication and access control for 12 user roles.', 'security login permissions auth'],
   ['ERP deployment', 'I deployed the ERP on a Linux VPS with Docker Compose. It runs on Next.js, TypeScript, FastAPI and PostgreSQL.', 'devops server hosting deploy production stack'],
-  ['SmartDoc', 'SmartDoc is an AI document assistant. It summarises PDF, Word, Excel and text files and answers questions about them, citing the source page.', 'rag rag retrieval llm generative genai chatbot ai project'],
+  ['SmartDoc', 'SmartDoc is an AI document assistant. It summarizes PDF, Word, Excel and text files and answers questions about them, citing the source page.', 'rag rag retrieval llm generative genai chatbot ai project'],
   ['SmartDoc models', 'SmartDoc works with Google Gemini, Groq or a local Ollama model. Its backend is FastAPI and its frontend is Next.js.', 'llm rag ai provider generative genai'],
   ['WhatsApp booking', 'Patients book, move or cancel clinic appointments in a WhatsApp chat in English or Hindi, and staff run the day from a live dashboard.', 'appointment project clinic'],
   ['No double booking', 'A PostgreSQL exclusion constraint rejects overlapping bookings, even if two requests arrive together.', 'database concurrency reliability whatsapp appointment'],
