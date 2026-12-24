@@ -25,17 +25,19 @@ document.addEventListener('focusin', e => { // a held section can sit under the 
 });
 
 // 3. ERP: a small bill of materials calculator. The recipes are samples, not client data.
+// Per bag. Fabric is the cut sheet (sq m) times its weight (gsm); cartons are bags per carton.
 const RECIPE = {
-  tote: { Canvas: [.8, 'm'], Lining: [.6, 'm'], Webbing: [1.4, 'm'], Labels: [1, 'pcs'] },
-  backpack: { Canvas: [1.3, 'm'], Lining: [1.1, 'm'], Webbing: [2.6, 'm'], Zip: [1.5, 'm'], Buckles: [4, 'pcs'] },
-  duffel: { Canvas: [1.7, 'm'], Lining: [1.4, 'm'], Webbing: [3.2, 'm'], Zip: [.9, 'm'], Buckles: [2, 'pcs'] },
+  dcut: { Fabric: [.288 * .070, 'kg'], Ink: [.0006, 'kg'], Solvent: [.0003, 'kg'], Cartons: [1 / 500, ''] },
+  wcut: { Fabric: [.273 * .040, 'kg'], Ink: [.0004, 'kg'], Solvent: [.0002, 'kg'], Cartons: [1 / 1000, ''] },
+  box: { Fabric: [.390 * .080, 'kg'], Film: [.390 * .018, 'kg'], Adhesive: [.0012, 'kg'], Handles: [2, ''], Ink: [.0008, 'kg'], Cartons: [1 / 200, ''] },
 };
+const need = (v, u) => !u ? num(Math.ceil(v - 1e-6)) : v < 10 ? v.toFixed(1) : num(v);
 const bom = $('.bom'), qty = $('[name="qty"]', bom), pile = $('.pile'), num = n => Math.round(n).toLocaleString('en-IN');
 const make = () => {
   const kind = $('[name="bag"]:checked', bom).value, n = +qty.value;
   $('[data-qty]').textContent = num(n);
-  $('.bom__list').innerHTML = Object.entries(RECIPE[kind]).map(([k, [v, u]]) => `<div><dt>${k}</dt><dd>${num(v * n)} <small>${u}</small></dd></div>`).join('');
-  const want = Math.round(n / (innerWidth > 620 ? 10 : 25));
+  $('.bom__list').innerHTML = Object.entries(RECIPE[kind]).map(([k, [v, u]]) => `<div><dt>${k}</dt><dd>${need(v * n, u)} <small>${u}</small></dd></div>`).join('');
+  const want = Math.round(n / (innerWidth > 620 ? 200 : 500));
   while (pile.children.length > want) pile.lastChild.remove();
   while (pile.children.length < want) pile.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 40 44"><use/></svg>');
   $$('use', pile).forEach(u => u.setAttribute('href', `#bag-${kind}`));

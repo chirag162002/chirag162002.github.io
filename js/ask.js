@@ -1,7 +1,7 @@
 // "Ask my resume": small, real retrieval. Every passage below is quoted from the resume or a public repo README.
 // Questions and passages become TF-IDF vectors, ranked by cosine similarity. No model, no network request.
 const DOCS = [
-  ['MGL Carry Packs ERP', 'I built and delivered a custom full-stack ERP for MGL Carry Packs, a bag manufacturer, as a freelance developer from October to December 2026.', 'freelance client clients shipped delivered latest recent work job'],
+  ['MGL Carry Packs ERP', 'I built and delivered a custom full-stack ERP for MGL Carry Packs, a non-woven bag manufacturer, as a freelance developer from October to December 2026.', 'freelance client clients shipped delivered latest recent work job'],
   ['ERP modules', 'The ERP covers orders, CRM, HR, inventory, production, dispatch and reports, with a bill of materials calculator and a Kanban production board.', 'features manufacturing'],
   ['ERP access control', 'The ERP is secured with JWT authentication and access control for 12 user roles.', 'security login permissions auth'],
   ['ERP deployment', 'I deployed the ERP on a Linux VPS with Docker Compose. It runs on Next.js, TypeScript, FastAPI and PostgreSQL.', 'devops server hosting deploy production stack'],
